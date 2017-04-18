@@ -13,5 +13,5 @@
 
 ### Conexão com o Banco
 
-Antes de instanciar um `TemplateBuilder` é nescessário configurar uma conexão com o banco
+Antes de instanciar um `TemplateBuilder` é necessário configurar uma conexão com o banco
 
