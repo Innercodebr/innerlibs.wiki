@@ -1,4 +1,4 @@
-# Usando InnerLibs.Templatizer
+# InnerLibs.Templatizer - Criando conteúdo dinâmico com poucas linhas de código
 
 ## Introdução
 
@@ -11,7 +11,20 @@
 
 ## Aplicação
 
-### Conexão com o Banco
+### Opção 1 -  Conexão com o Banco e Pasta de Templates
 
-Antes de instanciar um `TemplateBuilder` é necessário configurar uma conexão com o banco
+Antes de instanciar um `TemplateBuilder` é necessário configurar uma conexão com o banco usando `InnerLibs.DataBase`
 
+VB.NET
+```vb
+
+Dim conexao as DataBase = DataBase.Create(Of SqlConnection)("ConnectionString")
+Dim templates as new DirectoryInfo("/caminho/para/pasta") 
+
+```
+Csharp
+```cs
+DataBase conexao = DataBase.Create<SqlConnection>("ConnectionString");
+DirectoryInfo templates = new DirectoryInfo("/caminho/para/pasta");
+
+```
