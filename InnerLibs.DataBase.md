@@ -5,13 +5,13 @@
 
 ####
 
-| Objeto     | Namespace               | Connection      | DataReader      | Observações                                                                                                                    |
-|------------|-------------------------|-----------------|-----------------|--------------------------------------------------------------------------------------------------------------------------------|
-| Excel      | System.Data.OleDb       | OleDbConnection | OleDbDataReader |                                                                                                                                |
-| Access     | System.Data.OleDb       | OleDbConnection | OleDbDataReader |                                                                                                                                |
-| Oracle     | System.Data.Odbc        | OdbcConnection  | OdbcDataReader  |                                                                                                                                |
-| MySQL      | System.Data.MysqlClient | MysqlConnection | MysqlDataReader | Nescessita adcionar a  DLL  [System.Data.MySQLClient](https://dev.mysql.com/downloads/connector/net/6.9.html) como referência. |
-| SQL Server | System.Data.SqlClient   | SqlConnection   | SqlDataReader   |                                                                                                                                |
+| Objeto     | Namespace               | Connection      |   Observações                                                                                                                    |
+|------------|-------------------------|-----------------| --------------------------------------------------------------------------------------------------------------------------------|
+| Excel      | System.Data.OleDb       | OleDbConnection |                                                                                                                                 |
+| Access     | System.Data.OleDb       | OleDbConnection |                                                                                                                                  |
+| Oracle     | System.Data.Odbc        | OdbcConnection  |                                                                                                                                  |
+| MySQL      | System.Data.MysqlClient | MysqlConnection |   Nescessita adcionar a  DLL  [System.Data.MySQLClient](https://dev.mysql.com/downloads/connector/net/6.9.html) como referência. |
+| SQL Server | System.Data.SqlClient   | SqlConnection   |                                                                                                                                 |
 
 #### Visual Basic
 ```vb
