@@ -55,6 +55,21 @@ TemplateBuilder builder = new TemplateBuilder(conexao,Assembly.GetExecutingAssem
 
 ```
 
+### Criando o Template HTML
+
+Crie um arquivo HTML simples com a estrutura abaixo:
+
+```html
+
+<head></head>
+<body></body>
+
+```
+> Tudo o que estiver fora da tag `Body` e da tag `head` será ignorado pelo `TemplateBuilder`
+
+
+ 
+
 ### Gerando o HTML
 
 ##### Para gerar o HTML a partir de um único template, basta fazer o seguinte:
@@ -72,7 +87,7 @@ Csharp
 string html = builder.Build("SELECT * FROM TABELA","arquivo_template.html").ToString()
 
 ```
-##### Caso precise utilizar mais de um template pai, crie um array de `Template` :
+##### Caso precise utilizar mais de um template pai, passe varios `Template`s como parâmetro da função `Build`:
 
 VB.NET
 ```vb
@@ -88,6 +103,10 @@ Dim html as String = builder.Build(t1,t2).ToString()
 Csharp
 ```cs
 
-string html = builder.Build("SELECT * FROM TABELA","arquivo_template.html").ToString()
+Template t1 = new Template("SELECT * FROM TABELA1", "arquivo_template_1.html");
+
+Template t2 = new Template("SELECT * FROM OUTRATABELA", "arquivo_template_etc.html");
+
+string html = builder.Build(t1, t2).ToString();
 
 ```
