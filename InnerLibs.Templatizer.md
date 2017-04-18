@@ -11,20 +11,46 @@
 
 ## Aplicação
 
-### Opção 1 -  Conexão com o Banco e Pasta de Templates
+### Instanciando um TemplateBuilder
 
-Antes de instanciar um `TemplateBuilder` é necessário configurar uma conexão com o banco usando `InnerLibs.DataBase`
+> Antes de instanciar um `TemplateBuilder` é necessário configurar uma conexão com o banco usando `InnerLibs.DataBase`
+
+#### Opção 1 -  Pasta de Templates
 
 VB.NET
 ```vb
 
 Dim conexao as DataBase = DataBase.Create(Of SqlConnection)("ConnectionString")
-Dim templates as new DirectoryInfo("/caminho/para/pasta") 
+Dim pasta as new DirectoryInfo("/caminho/para/pasta") 
+
+Dim builder as new TemplateBuilder(conexao,pasta)
 
 ```
 Csharp
 ```cs
 DataBase conexao = DataBase.Create<SqlConnection>("ConnectionString");
 DirectoryInfo templates = new DirectoryInfo("/caminho/para/pasta");
+
+TemplateBuilder builder = new TemplateBuilder(conexao,pasta);
+```
+
+#### Opção 2 -  Resources 
+
+> importe o namespace `System.Reflection.Assembly`
+
+Neste método é necessário alterar a propriedade `Build Action` de todos os arquivos HTML que serão templates para `Embedded Resource`
+
+VB.NET
+```vb
+
+Dim conexao as DataBase = DataBase.Create(Of SqlConnection)("ConnectionString")
+
+Dim builder as new TemplateBuilder(conexao,Assembly.GetExecutingAssembly())
+
+```
+Csharp
+```cs
+DataBase conexao = DataBase.Create<SqlConnection>("ConnectionString");
+TemplateBuilder builder = new TemplateBuilder(conexao,Assembly.GetExecutingAssembly());
 
 ```
