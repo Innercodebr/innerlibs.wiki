@@ -57,8 +57,37 @@ TemplateBuilder builder = new TemplateBuilder(conexao,Assembly.GetExecutingAssem
 
 ### Gerando o HTML
 
+##### Para gerar o HTML a partir de um único template, basta fazer o seguinte:
+
+VB.NET
 ```vb
 
 Dim html as String = builder.Build("SELECT * FROM TABELA","arquivo_template.html").ToString()
+
+```
+
+Csharp
+```cs
+
+string html = builder.Build("SELECT * FROM TABELA","arquivo_template.html").ToString()
+
+```
+##### Caso precise utilizar mais de um template pai, crie um array de `Template` :
+
+VB.NET
+```vb
+
+Dim t1 as new Template("SELECT * FROM TABELA1","arquivo_template_1.html")
+
+Dim t2 as new Template("SELECT * FROM OUTRATABELA","arquivo_template_etc.html")
+
+Dim html as String = builder.Build(t1,t2).ToString()
+
+```
+
+Csharp
+```cs
+
+string html = builder.Build("SELECT * FROM TABELA","arquivo_template.html").ToString()
 
 ```
