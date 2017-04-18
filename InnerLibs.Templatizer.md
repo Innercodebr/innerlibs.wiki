@@ -54,3 +54,11 @@ DataBase conexao = DataBase.Create<SqlConnection>("ConnectionString");
 TemplateBuilder builder = new TemplateBuilder(conexao,Assembly.GetExecutingAssembly());
 
 ```
+
+### Gerando o HTML
+
+```vb
+
+Dim html as String = builder.Build("SELECT * FROM TABELA","arquivo_template.html").ToString()
+
+```
