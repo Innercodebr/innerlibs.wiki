@@ -165,15 +165,17 @@ Em alguns casos, vamos precisar executar uma segunda query SQL para cada resulta
 > Considere o template e as tabelas Estado e Cidade abaixo:
 
 Estado 
+
 |EST_ID|EST_NOME|
-|--|----|
+|------|--------|
 |1|SP|
 |2|RJ|
 |3|DF|
 
 Cidade
+
 |CID_ID|CID_NOME|EST_ID|
-|--|----|----|
+|------|--------|------|
 |1|Rio de Janeiro|2|
 |2|Brasilia|3|
 |3|São Paulo|1|
@@ -206,7 +208,7 @@ Cidade
     </li>
 </body>
 
-```
+
 ```
 Após executar o comando abaixo:
 
