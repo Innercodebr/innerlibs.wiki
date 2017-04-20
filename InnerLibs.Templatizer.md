@@ -6,7 +6,10 @@
 
 ### Classes
  - **Templatizer:** Classe Responsável pelo processamento dos Templates.
-
+    #### Propriedades
+     - **DataBase**: uma `InnerLibs.DataBase` responsável pelo processamento das Querys SQL.
+     - **TemplateDirectory:** um `DirectoryInfo` que representa o diretório onde estão guardados os templates HTML
+     - **ApplicationAssembly:** `Assembly` onde estão compilados os arquivos HTML (Resources) que serão utilizados como template.
     #### Construtores
 
      - **Templatizer(InnerLibs.DataBase,DirectoryInfo):** Configura um `Templatizer` utilizando uma ~InnerLibs.DataBase` e um diretório com os arquivos de templates.
@@ -19,12 +22,17 @@
     - **LoadFile(SqlFile,TemplateFile,OrderColumn):** Processa um arquivo SQL e retorna um `TemplateList` com os resultados.
     - **LoadTemplates(Templates[]):** Processa uma série de `Templates` e retorna uma única `TemplateList` com os resultados.
     - **GetTemplateList():** Retorna uma `TemplateList` com os templates encontrados.
-    - **GetTemplateFileContent(TemPlateName):** Retorna o conteúdo estático de um arquivo de Template.
+    - **GetTemplateFileContent(TemplateName):** Retorna o conteúdo estático de um arquivo de Template.
     
 - **Template:** Possui duas funções, a primeira é preparar múltiplas instruções SQL para o `Templatizer` processar, a outra é trazer todos os resultados processados do `Templatizer`
+ 
+    ### Propriedades 
+    - 
 
     #### Construtores
-    - Template(SQLQuery,TemplateFile,OrderColumn)
+    - **Template(SQLQuery,TemplateFile,OrderColumn):** Cria uma instrução de processamento de `Template`. Utilizado para gerar `TemplateList`s com mais de um template pai.
+
+
 
  - **TemplateList:** é o resultado final do `Templatizer` com todos os resultados do comando SQL processados e apresentados dentro do template especificado.
 
@@ -72,6 +80,7 @@ DataBase conexao = DataBase.Create<SqlConnection>("ConnectionString");
 Templatizerbuilder = new Templatizer(conexao,Assembly.GetExecutingAssembly());
 
 ```
+> Se sua instancia de `Innerlibs.DataBase` possuir um `Assembly` Configurado, não é necessário passar o segundo parametro para o construtor.
 
 ### Criando o Template HTML
 
@@ -93,7 +102,7 @@ Utilize duas vezes o caractere `#`  para demarcar os **nomes da colunas** usadas
 
 
 
-> Considere a tabela e o template abaixo:
+ Considere a tabela e o template abaixo:
 
 |USU_ID|USU_NOME|
 |--|----|
