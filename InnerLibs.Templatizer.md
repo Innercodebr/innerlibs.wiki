@@ -7,7 +7,7 @@
 ### Classes
  - **Templatizer:** Classe Responsável pelo processamento dos Templates.
  - **Template:** Possui duas funções, a primeira é preparar múltiplas instruções SQL para o `Templatizer` processar, a outra é trazer todos os resultados processados do `Templatizer`
- - **TemplateList:** é o resultado final do `TemplateBuilder` com todos os resultados do comando SQL processados e apresentados dentro do template especificado.
+ - **TemplateList:** é o resultado final do `Templatizer` com todos os resultados do comando SQL processados e apresentados dentro do template especificado.
 
 ## Aplicação
 
@@ -44,13 +44,13 @@ VB.NET
 ```vb
 
 Dim conexao as DataBase = DataBase.Create(Of SqlConnection)("ConnectionString")
-Dim builder as new TemplateBuilder(conexao,Assembly.GetExecutingAssembly())
+Dim builder as new Templatizer(conexao,Assembly.GetExecutingAssembly())
 
 ```
 Csharp
 ```cs
 DataBase conexao = DataBase.Create<SqlConnection>("ConnectionString");
-TemplateBuilder builder = new TemplateBuilder(conexao,Assembly.GetExecutingAssembly());
+Templatizerbuilder = new Templatizer(conexao,Assembly.GetExecutingAssembly());
 
 ```
 
