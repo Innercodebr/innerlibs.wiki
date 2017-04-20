@@ -44,7 +44,6 @@ VB.NET
 ```vb
 
 Dim conexao as DataBase = DataBase.Create(Of SqlConnection)("ConnectionString")
-
 Dim builder as new TemplateBuilder(conexao,Assembly.GetExecutingAssembly())
 
 ```
@@ -83,6 +82,8 @@ Utilize duas vezes o caractere `#`  para demarcar os **nomes da colunas** usadas
 |2|Igor|
 |3|Luana|
 
+
+**arquivo_template.html**
 ```html
 
 <head> 
@@ -107,7 +108,7 @@ Dim html as String = builder.LoadQuery("SELECT USU_ID, USU_NOME FROM Usuarios","
 Csharp
 ```vb
 
-string html = builder.LoadQuery("SELECT USU_ID, USU_NOME FROM Usuarios","arquivo_template.html","USU_NOME").BuildHtml()
+string html = builder.LoadQuery("SELECT USU_ID, USU_NOME FROM Usuarios","arquivo_template.html","USU_NOME").BuildHtml();
 
 ```
 Teremos o seguinte resultado:
@@ -128,9 +129,11 @@ Teremos o seguinte resultado:
 
 ```
 
-> Reparou que a ordem está diferente da tabela? Isso é porque especificamos a coluna `USU_NOME` como ordenador do método `LoadQuery`. O conteúdo da tag `head` é adicionado sempre após o conteúdo do `body` para evitar erros de carregamento JavaScript.
+> Reparou que a ordem está diferente da tabela? Isso é porque especificamos a coluna `USU_NOME` como ordenador do método `LoadQuery`.
 
-#### Adicionando Varios templates diferentes a mesma `TemplateList`
+> O conteúdo da tag `head` é adicionado sempre após o conteúdo do `body` para evitar erros de carregamento JavaScript.
+
+#### Adicionando varios templates diferentes a mesma `TemplateList`
 
 ##### Caso precise utilizar mais de um template pai, passe varios `Template`s como parâmetro da função `LoadTemplates`:
 
@@ -153,5 +156,91 @@ Template t1 = new Template("SELECT * FROM TABELA1", "arquivo_template_1.html");
 Template t2 = new Template("SELECT * FROM OUTRATABELA", "arquivo_template_etc.html");
 
 string html = builder.Build(t1, t2).ToString();
+
+```
+#### Templates Aninhados
+
+Em alguns casos, vamos precisar executar uma segunda query SQL para cada resultado da primeira query e aplicar um segundo template como parte do primeiro template:
+
+> Considere o template e as tabelas Estado e Cidade abaixo:
+
+Estado 
+|EST_ID|EST_NOME|
+|--|----|
+|1|SP|
+|2|RJ|
+|3|DF|
+
+Cidade
+|CID_ID|CID_NOME|EST_ID|
+|--|----|----|
+|1|Rio de Janeiro|2|
+|2|Brasilia|3|
+|3|São Paulo|1|
+
+> Utilize a tag `sqlquery` exatamente na posição onde o template aninhado deverá ser inserido. Adicione o atributo `data-templatefile` para especificar qual arquivo html será utilizado:
+
+
+**Template de Estado** - Estado.html
+```html
+
+<head>  
+</head>
+<body>
+     <h1>##EST_NOME##</h1>
+    <ul>
+      <sqlquery data-templatefile="Cidade.html"> SELECT CID_NOME FROM Cidade WHERE EST_ID = ##EST_ID## </sqlquery>
+    </ul>
+</body>
+
+```
+
+**Template de Cidade** - Cidade.html
+```html
+
+<head>  
+</head>
+<body>      
+    <li>
+      ##CID_NOME##
+    </li>
+</body>
+
+```
+```
+Após executar o comando abaixo:
+
+VB.NET
+```vb
+
+Dim html as String = builder.LoadQuery("SELECT EST_ID, EST_NOME FROM Estado","Estado.html","EST_NOME").BuildHtml()
+
+```
+Csharp
+```vb
+
+string html = builder.LoadQuery("SELECT EST_ID, EST_NOME FROM Estado","Estado.html","EST_NOME").BuildHtml();
+
+```
+Teremos o seguinte resultado:
+
+```html
+
+<head>  
+</head>
+<body>
+     <h1>DF</h1>
+     <ul>
+        <li>Brasilia</li>
+     </ul>
+     <h1>RJ</h1>
+     <ul>
+        <li>Rio de Janeiro</li>
+     </ul>
+     <h1>SP</h1>
+     <ul>
+        <li>São Paulo</li>
+     </ul>
+</body>
 
 ```
