@@ -6,7 +6,26 @@
 
 ### Classes
  - **Templatizer:** Classe Responsável pelo processamento dos Templates.
- - **Template:** Possui duas funções, a primeira é preparar múltiplas instruções SQL para o `Templatizer` processar, a outra é trazer todos os resultados processados do `Templatizer`
+
+    #### Construtores
+
+     - **Templatizer(InnerLibs.DataBase,DirectoryInfo):** Configura um `Templatizer` utilizando uma ~InnerLibs.DataBase` e um diretório com os arquivos de templates.
+     - **Templatizer(InnerLibs.DataBase,Reflection.Assembly):** Configura um `Templatizer` utilizando uma `InnerLibs.DataBase` e um `Assembly` onde os arquivos HTML estão armazenados como Resources.
+     - **Templatizer(InnerLibs.DataBase):** Configura um `Templatizer` utilizando uma `InnerLibs.DataBase`. Neste construtor o `Templatizer` herda automaticamente o mesmo `Assembly` do `InnerLibs.DataBase`.
+
+    #### Métodos
+
+    - **LoadQuery(SQlQuery,TemplateFile,OrderColumn):** Processa uma query SQL e retorna um `TemplateList` com os resultados.
+    - **LoadFile(SqlFile,TemplateFile,OrderColumn):** Processa um arquivo SQL e retorna um `TemplateList` com os resultados.
+    - **LoadTemplates(Templates[]):** Processa uma série de `Templates` e retorna uma única `TemplateList` com os resultados.
+    - **GetTemplateList():** Retorna uma `TemplateList` com os templates encontrados.
+    - **GetTemplateFileContent(TemPlateName):** Retorna o conteúdo estático de um arquivo de Template.
+    
+- **Template:** Possui duas funções, a primeira é preparar múltiplas instruções SQL para o `Templatizer` processar, a outra é trazer todos os resultados processados do `Templatizer`
+
+    #### Construtores
+    - Template(SQLQuery,TemplateFile,OrderColumn)
+
  - **TemplateList:** é o resultado final do `Templatizer` com todos os resultados do comando SQL processados e apresentados dentro do template especificado.
 
 ## Aplicação
