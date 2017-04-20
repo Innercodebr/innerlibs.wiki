@@ -11,9 +11,9 @@
 
 ## Aplicação
 
-### Instanciando um TemplateBuilder
+### Instanciando um Templatizer
 
-> Antes de instanciar um `TemplateBuilder` é necessário configurar uma conexão com o banco usando `InnerLibs.DataBase`
+> Antes de instanciar um `Templatizer` é necessário configurar uma conexão com o banco usando `InnerLibs.DataBase`
 
 #### Opção 1 -  Pasta de Templates
 
@@ -23,7 +23,7 @@ VB.NET
 Dim conexao as DataBase = DataBase.Create(Of SqlConnection)("ConnectionString")
 Dim pasta as new DirectoryInfo("/caminho/para/pasta") 
 
-Dim builder as new TemplateBuilder(conexao,pasta)
+Dim builder as new Templatizer(conexao,pasta)
 
 ```
 Csharp
@@ -31,7 +31,7 @@ Csharp
 DataBase conexao = DataBase.Create<SqlConnection>("ConnectionString");
 DirectoryInfo templates = new DirectoryInfo("/caminho/para/pasta");
 
-TemplateBuilder builder = new TemplateBuilder(conexao,pasta);
+TemplateBuilder builder = new Templatizer(conexao,pasta);
 ```
 
 #### Opção 2 -  Resources 
@@ -65,29 +65,67 @@ Crie um arquivo HTML simples com a estrutura abaixo:
 <body></body>
 
 ```
-> Tudo o que estiver fora da tag `Body` e da tag `head` será ignorado pelo `TemplateBuilder`
+> Tudo o que estiver fora da tag `Body` e da tag `head` será ignorado pelo `Templatizer`
+
+> A tag `head` fica responsável por guardar JavaScript e CSS específicos deste template, a tag `body` guarda a estrutura base que será aplicada em cada resultado da Query SQL
+
+#### Aplicando os resultados no Template
+
+Utilize duas vezes o caractere `#`  para demarcar os **nomes da colunas** usadas na sua query SQL no template. Estes valores serão subistituidos pelo valor do resultado:
 
 
- 
 
-### Gerando o HTML
+> Considere a tabela e o template abaixo:
 
-##### Para gerar o HTML a partir de um único template, basta fazer o seguinte:
+|USU_ID|USU_NOME|
+|--|----|
+|1|Zonaro|
+|2|Igor|
+|3|Luana|
 
-VB.NET
+```html
+
+<head> 
+   <script> function abrir(id){ alert(id); } </script>
+</head>
+<body>
+    <div>
+       <button onclick='abrir(##ID##)'>##NOME##</button>
+    </div>
+</body>
+
+
+```
+Após executar o comando abaixo:
+
 ```vb
 
-Dim html as String = builder.Build("SELECT * FROM TABELA","arquivo_template.html").ToString()
+Dim html as String = builder.LoadQuery("SELECT USU_ID, USU_NOME FROM Usuarios","arquivo_template.html","USU_NOME").BuildHtml()
+
+```
+Teremos o seguinte resultado:
+
+```html
+ 
+    <div>
+       <button onclick='abrir(2)'>Igor</button>
+    </div>
+    <div>
+       <button onclick='abrir(3)'>Luana</button>
+    </div>
+    <div>
+       <button onclick='abrir(1)'>Zonaro</button>
+    </div>
+    <script> function abrir(id){ alert(id); } </script>
+
 
 ```
 
-Csharp
-```cs
+> Reparou que a ordem está diferente da tabela? Isso é porque especificamos a coluna `USU_NOME` como ordenador do método `LoadQuery`. O conteúdo da tag `head` é adicionado sempre após o conteúdo do `body` para evitar erros de carregamento JavaScript.
 
-string html = builder.Build("SELECT * FROM TABELA","arquivo_template.html").ToString()
+#### Adicionando Varios templates diferentes a mesma `TemplateList`
 
-```
-##### Caso precise utilizar mais de um template pai, passe varios `Template`s como parâmetro da função `Build`:
+##### Caso precise utilizar mais de um template pai, passe varios `Template`s como parâmetro da função `LoadTemplates`:
 
 VB.NET
 ```vb
@@ -96,7 +134,7 @@ Dim t1 as new Template("SELECT * FROM TABELA1","arquivo_template_1.html")
 
 Dim t2 as new Template("SELECT * FROM OUTRATABELA","arquivo_template_etc.html")
 
-Dim html as String = builder.Build(t1,t2).ToString()
+Dim html as String = builder.LoadTemplates(t1,t2).BuildHtml()
 
 ```
 
