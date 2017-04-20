@@ -31,7 +31,7 @@ Csharp
 DataBase conexao = DataBase.Create<SqlConnection>("ConnectionString");
 DirectoryInfo templates = new DirectoryInfo("/caminho/para/pasta");
 
-TemplateBuilder builder = new Templatizer(conexao,pasta);
+Templatizer builder = new Templatizer(conexao,pasta);
 ```
 
 #### Opção 2 -  Resources 
@@ -98,9 +98,16 @@ Utilize duas vezes o caractere `#`  para demarcar os **nomes da colunas** usadas
 ```
 Após executar o comando abaixo:
 
+VB.NET
 ```vb
 
 Dim html as String = builder.LoadQuery("SELECT USU_ID, USU_NOME FROM Usuarios","arquivo_template.html","USU_NOME").BuildHtml()
+
+```
+Csharp
+```vb
+
+string html = builder.LoadQuery("SELECT USU_ID, USU_NOME FROM Usuarios","arquivo_template.html","USU_NOME").BuildHtml()
 
 ```
 Teremos o seguinte resultado:
