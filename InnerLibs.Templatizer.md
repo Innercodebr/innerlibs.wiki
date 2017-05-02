@@ -12,7 +12,7 @@
      - **ApplicationAssembly:** `Assembly` onde estão compilados os arquivos HTML (Resources) que serão utilizados como template.
     #### Construtores
 
-     - **Templatizer(InnerLibs.DataBase,DirectoryInfo):** Configura um `Templatizer` utilizando uma ~InnerLibs.DataBase` e um diretório com os arquivos de templates.
+     - **Templatizer(InnerLibs.DataBase,DirectoryInfo):** Configura um `Templatizer` utilizando uma `InnerLibs.DataBase` e um diretório com os arquivos de templates.
      - **Templatizer(InnerLibs.DataBase,Reflection.Assembly):** Configura um `Templatizer` utilizando uma `InnerLibs.DataBase` e um `Assembly` onde os arquivos HTML estão armazenados como Resources.
      - **Templatizer(InnerLibs.DataBase):** Configura um `Templatizer` utilizando uma `InnerLibs.DataBase`. Neste construtor o `Templatizer` herda automaticamente o mesmo `Assembly` do `InnerLibs.DataBase`.
 
@@ -208,7 +208,7 @@ Cidade
 |2|Brasilia|3|
 |3|São Paulo|1|
 
-> Utilize a tag `sqlquery` exatamente na posição onde o template aninhado deverá ser inserido. Adicione o atributo `data-templatefile` para especificar qual arquivo html será utilizado:
+> Utilize a tag `template` exatamente na posição onde o template aninhado deverá ser inserido. Adicione o atributo `data-templatefile` para especificar qual arquivo html será utilizado e `data-sqlfile` para qual arquivo SQL que será processado. Caso queira utilizar SQL inline, basta colocar a query dentro do atributo `data-sqlquery`:
 
 
 **Template de Estado** - Estado.html
@@ -219,7 +219,7 @@ Cidade
 <body>
      <h1>##EST_NOME##</h1>
     <ul>
-      <sqlquery data-templatefile="Cidade.html"> SELECT CID_NOME FROM Cidade WHERE EST_ID = ##EST_ID## </sqlquery>
+      <template data-templatefile="Cidade.html" data-sqlquery="SELECT CID_NOME FROM Cidade WHERE EST_ID = ##EST_ID##"> </template>
     </ul>
 </body>
 
@@ -271,6 +271,24 @@ Teremos o seguinte resultado:
      <ul>
         <li>São Paulo</li>
      </ul>
+</body>
+
+```
+
+> Os templats também podem ser Inline. Bta colocar o conteúdo dentro da tag `template` e remover o atributo `data-templatefile`:
+
+**Template de Estado co cidade Inline** - Estado.html
+```html
+
+<head>  
+</head>
+<body>
+     <h1>##EST_NOME##</h1>
+    <ul>
+      <template data-sqlquery="SELECT CID_NOME FROM Cidade WHERE EST_ID = ##EST_ID##">
+         <li>##CID_NOME##</li>
+      </template>
+    </ul>
 </body>
 
 ```
