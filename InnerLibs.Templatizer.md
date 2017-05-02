@@ -36,9 +36,18 @@
 
  - **TemplateList:** é o resultado final do `Templatizer` com todos os resultados do comando SQL processados e apresentados dentro do template especificado.
 
+### Atributos da Tag Template
+
+ - **data-sqlquery:** é a query SQL que será processada para este template. Não deve ser usado em conunto com `data-sqlfile`.
+ - **data-sqlfile:** é o arquivo com o comando SQL que será processado para este template. Não deve ser usado em conunto com `data-sqlquery`.
+ - **data-sqlparameters:** são parâmetros adicionais que serão passados para a query durante seu carregamento. Deve estar no formato de`QueryString` (&param1=value1&param2=value2). Recomenda-se o uso junto com o `data-sqlfile`.
+ - **data-filename:** é o arquivo HTML externo que contém o conteúdo que será processado para este template. o Uso deste atributo é opcional, já que normalmente utiliza-se o conteúdo da tag `template`. Recomenda-se o uso deste atributo se o conteúdo da tag `template` for muito extenso.
+ - **data-ordercolumn:** define qual coluna da query SQL será utilizada como condição de ordem.
+ 
 ## Aplicação
 
 ### Instanciando um Templatizer
+
 
 > Antes de instanciar um `Templatizer` é necessário configurar uma conexão com o banco usando `InnerLibs.DataBase`
 
@@ -61,7 +70,7 @@ DirectoryInfo templates = new DirectoryInfo("/caminho/para/pasta");
 Templatizer builder = new Templatizer(conexao,pasta);
 ```
 
-#### Opção 2 -  Resources 
+#### Opção 2 - HTML Resources 
 
 > importe o namespace `System.Reflection.Assembly`
 
@@ -81,6 +90,8 @@ Templatizerbuilder = new Templatizer(conexao,Assembly.GetExecutingAssembly());
 
 ```
 > Se sua instancia de `Innerlibs.DataBase` possuir um `Assembly` Configurado, não é necessário passar o segundo parametro para o construtor.
+
+
 
 ### Criando o Template HTML
 
@@ -134,7 +145,7 @@ Dim html as String = builder.LoadQuery("SELECT USU_ID, USU_NOME FROM Usuarios","
 
 ```
 Csharp
-```vb
+```cs
 
 string html = builder.LoadQuery("SELECT USU_ID, USU_NOME FROM Usuarios","arquivo_template.html","USU_NOME").BuildHtml();
 
@@ -247,7 +258,7 @@ Dim html as String = builder.LoadQuery("SELECT EST_ID, EST_NOME FROM Estado","Es
 
 ```
 Csharp
-```vb
+```cs
 
 string html = builder.LoadQuery("SELECT EST_ID, EST_NOME FROM Estado","Estado.html","EST_NOME").BuildHtml();
 
@@ -277,7 +288,7 @@ Teremos o seguinte resultado:
 
 > Os templats também podem ser Inline. Bta colocar o conteúdo dentro da tag `template` e remover o atributo `data-templatefile`:
 
-**Template de Estado co cidade Inline** - Estado.html
+**Template de Estado com Cidade Inline** - Estado.html
 ```html
 
 <head>  
@@ -292,3 +303,55 @@ Teremos o seguinte resultado:
 </body>
 
 ```
+
+
+---
+
+
+## Utilizando o Modo Completo - HTML Resources + DataBase Resources (RECOMENDADO)
+
+> importe o namespace `System.Reflection.Assembly`
+
+Neste método é necessário alterar a propriedade `Build Action` de todos os arquivos HTML e SQL que serão templates para `Embedded Resource`.
+
+Crie um objeto `Templatizer` utilizando a função `Create`
+
+VB.NET
+```vb
+
+Dim Engine as Templatizer = Templatizer.Create(Of SqlConnection)("ConnectionString",Assembly.GetExecutingAssembly())
+
+
+```
+
+CSharp
+```cs
+
+Templatizer Engine = Templatizer.Create<SqlConnection>("ConnectionString",Assembly.GetExecutingAssembly());
+
+```
+
+Crie 2 arquivos para o template, um `.html` e outro `.sql`. Ambos devem ter o mesmo nome e estar no mesmo diretório (ou `Assembly` se estiver utilizando `Embbed Resources`).
+
+ - arquivo_template.html
+ - arquivo_template.sql
+
+
+Agora utilize o objeto `Templatizer` que você definiu para processar o template utilizando apenas seu nome:
+
+VB.NET
+```vb
+
+Dim html as String = Engine("html_template").BuildHtml() 
+
+```
+
+Csharp
+```cs
+
+string html = Engine("html_template").BuildHtml();
+
+```
+
+
+
