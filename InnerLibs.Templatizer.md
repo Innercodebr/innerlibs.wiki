@@ -6,6 +6,7 @@
 
 ### Classes
  - **Templatizer:** Classe Responsável pelo processamento dos Templates.
+ 
     #### Propriedades
      - **DataBase**: uma `InnerLibs.DataBase` responsável pelo processamento das Querys SQL.
      - **TemplateDirectory:** um `DirectoryInfo` que representa o diretório onde estão guardados os templates HTML
@@ -18,8 +19,8 @@
 
     #### Métodos
 
-    - **LoadQuery(SQlQuery,TemplateFile,OrderColumn):** Processa uma query SQL e retorna um `TemplateList` com os resultados.
-    - **LoadFile(SqlFile,TemplateFile,OrderColumn):** Processa um arquivo SQL e retorna um `TemplateList` com os resultados.
+    - **LoadQuery(SQlQuery,TemplateFile,OrderByColumn):** Processa uma query SQL e retorna um `TemplateList` com os resultados.
+    - **LoadFile(SqlFile,TemplateFile,OrderByColumn):** Processa um arquivo SQL e retorna um `TemplateList` com os resultados.
     - **LoadTemplates(Templates[]):** Processa uma série de `Templates` e retorna uma única `TemplateList` com os resultados.
     - **GetTemplateList():** Retorna uma `TemplateList` com os templates encontrados.
     - **GetTemplateFileContent(TemplateName):** Retorna o conteúdo estático de um arquivo de Template.
@@ -27,22 +28,30 @@
 - **Template:** Possui duas funções, a primeira é preparar múltiplas instruções SQL para o `Templatizer` processar, a outra é trazer todos os resultados processados do `Templatizer`
  
     ### Propriedades 
-    - 
+    -  **Data:**  É um `Dictionary` com os valores extraidos de uma linha do Banco de Dados. 
+    -  **Content:** Conteúdo estático do template.
+    -  **TemplateFile:** Nome do arquivo .html e .sql usado nesse template.
+    -  **SQLQuery:** Query SQL que originou este template.
+    -  **OrderByColumn:** Nome da coluna utilizada como ordenador da `TemplateList` a qual pertence este template.
+    -  **Order:** Valor extraido da coluna especificada em `OrderByColumn` que está armazenado na propriedade `Data` deste template.
 
     #### Construtores
-    - **Template(SQLQuery,TemplateFile,OrderColumn):** Cria uma instrução de processamento de `Template`. Utilizado para gerar `TemplateList`s com mais de um template pai.
+    - **Template(SQLQuery,TemplateFile,OrderByColumn):** Cria uma instrução de processamento de `Template`. Utilizado para gerar `TemplateList`s com templates diferentes.
 
 
 
- - **TemplateList:** é o resultado final do `Templatizer` com todos os resultados do comando SQL processados e apresentados dentro do template especificado.
+ - **TemplateList:** é o resultado final do `Templatizer` com todos os resultados do comando SQL processados e aplicados nos templates especificados.
+   
+   ### Propriedades
+    - 
 
 ### Atributos da Tag Template
 
  - **data-sqlquery:** é a query SQL que será processada para este template. Não deve ser usado em conunto com `data-sqlfile`.
  - **data-sqlfile:** é o arquivo com o comando SQL que será processado para este template. Não deve ser usado em conunto com `data-sqlquery`.
  - **data-sqlparameters:** são parâmetros adicionais que serão passados para a query durante seu carregamento. Deve estar no formato de`QueryString` (&param1=value1&param2=value2). Recomenda-se o uso junto com o `data-sqlfile`.
- - **data-filename:** é o arquivo HTML externo que contém o conteúdo que será processado para este template. o Uso deste atributo é opcional, já que normalmente utiliza-se o conteúdo da tag `template`. Recomenda-se o uso deste atributo se o conteúdo da tag `template` for muito extenso.
- - **data-ordercolumn:** define qual coluna da query SQL será utilizada como condição de ordem.
+ - **data-filename:** é o arquivo HTML externo que contém o conteúdo que será processado para este template. o Uso deste atributo é opcional, já que normalmente utiliza-se o conteúdo da tag `template`. Recomenda-se o uso deste atributo se o conteúdo da tag `template` ficar muito extenso.
+ - **data-orderbycolumn:** define qual coluna da query SQL será utilizada como condição de ordem.
  
 ## Aplicação
 
@@ -308,7 +317,7 @@ Teremos o seguinte resultado:
 ---
 
 
-## Utilizando o Modo Completo - HTML Resources + DataBase Resources (RECOMENDADO)
+## Utilizando o Modo Completo - HTML Resources + DataBase Resources
 
 > importe o namespace `System.Reflection.Assembly`
 
